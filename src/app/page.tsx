@@ -311,93 +311,6 @@ const servicesData = {
   }
 };
 
-// Enhanced Image Component
-const EnhancedImage = memo(({ 
-  src, 
-  fallback, 
-  alt, 
-  className, 
-  ...props 
-}: {
-  src: string;
-  fallback: string;
-  alt: string;
-  className: string;
-  [key: string]: unknown;
-}) => {
-  const [imgSrc, setImgSrc] = useState(src);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
-  const [isInView, setIsInView] = useState(false);
-  const imgRef = useRef<HTMLDivElement>(null);
-
-  // Intersection Observer for lazy loading
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsInView(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.1, rootMargin: '50px' }
-    );
-
-    if (imgRef.current) {
-      observer.observe(imgRef.current);
-    }
-
-    return () => observer.disconnect();
-  }, []);
-
-  const handleError = useCallback(() => {
-    if (imgSrc !== fallback) {
-      setImgSrc(fallback);
-      setError(false);
-    } else {
-      setError(true);
-    }
-    setLoading(false);
-  }, [imgSrc, fallback]);
-
-  const handleLoad = useCallback(() => {
-    setLoading(false);
-    setError(false);
-  }, []);
-
-  if (error && imgSrc === fallback) {
-    return (
-      <div className={`${className} bg-gray-700 flex items-center justify-center`}>
-        <span className="text-gray-400 text-sm">صورة غير متوفرة</span>
-      </div>
-    );
-  }
-
-  return (
-    <div ref={imgRef} className="relative">
-      {loading && (
-        <div className={`${className} bg-gray-700 flex items-center justify-center absolute inset-0 transition-opacity duration-300`}>
-          <div className="w-6 h-6 border-2 border-sky-500 border-t-transparent rounded-full animate-spin"></div>
-        </div>
-      )}
-      {isInView && (
-        <Image
-          src={imgSrc}
-          alt={alt}
-          width={500}
-          height={300}
-          className={`${className} ${loading ? 'opacity-0' : 'opacity-100 transition-opacity duration-300'}`}
-          onError={handleError}
-          onLoad={handleLoad}
-          loading="lazy"
-          {...props}
-        />
-      )}
-    </div>
-  );
-});
-
-EnhancedImage.displayName = 'EnhancedImage';
 
 // Enhanced Popular Badge
 const PopularBadge = memo(({ isHovered }: { isHovered: boolean }) => {
@@ -440,9 +353,9 @@ const SimpleHeader = memo(({
           <div className="flex items-center space-x-reverse space-x-6 md:space-x-8">
             <div className="relative group">
               <div className="w-16 h-16 md:w-20 md:h-20 rounded-2xl overflow-hidden shadow-2xl transition-all duration-700 group-hover:shadow-sky-500/60 group-hover:scale-110 group-hover:rotate-2">
-                <EnhancedImage
+                <Image 
                   src={storeConfig.logo}
-                  fallback="/images/logo/store logo.png"
+                  
                   alt="SmoothFlow Logo"
                   className="w-full h-full object-contain bg-transparent"
                 />
@@ -532,9 +445,9 @@ const SectionDivider = memo(({ title, icon, color, image }: {
         {image ? (
           <div className="relative">
             <div className="w-24 h-24 rounded-2xl overflow-hidden shadow-2xl border-4 border-gray-900">
-              <EnhancedImage 
+              <Image 
                 src={image}
-                  fallback="/images/categories/pc-biuld.jpg"
+                  
                 alt={title}
                 className="w-full h-full object-cover"
               />
@@ -726,9 +639,9 @@ const ServiceCard = memo(({
           {/* Service Image Section */}
           <div className="relative bg-gradient-to-br from-gray-700 via-gray-800 to-gray-900 h-24 flex items-center justify-center overflow-hidden group-hover:from-sky-900/20 group-hover:via-gray-800 group-hover:to-blue-900/20 transition-all duration-500">
             {service.serviceImage ? (
-              <EnhancedImage
+              <Image 
                 src={service.serviceImage}
-                  fallback="/images/services/ready-builds.jpg"
+                  
                 alt={service.title}
                 className="w-full h-full object-cover opacity-70 group-hover:opacity-90 transition-all duration-500 group-hover:scale-110"
               />

@@ -13,8 +13,8 @@ interface ServiceDetail {
   title: string;
   description: string;
   fullDescription: string;
-  price: string;
-  originalPrice?: string;
+  price: number;
+  originalPrice?: number;
   image: string;
   serviceImage?: string;
   popular?: boolean;
@@ -38,7 +38,7 @@ interface ServiceDetail {
   options?: Array<{
     id: string;
     title: string;
-    price: string;
+    price: number;
     description: string;
   }>;
 }
@@ -50,7 +50,7 @@ const enhancedServicesData: Record<string, ServiceDetail> = {
     title: 'تجميعات PC جاهزة',
     description: 'تجميعات متنوعة للألعاب والعمل',
     fullDescription: 'نقدم تجميعات PC احترافية جاهزة للاستخدام الفوري، مصممة خصيصاً لتلبية احتياجاتك المختلفة.',
-    price: '0',
+    price: 0,
     image: '🖥️',
     serviceImage: '/images/services/ready-builds.jpg',
     popular: true,
@@ -82,7 +82,7 @@ const enhancedServicesData: Record<string, ServiceDetail> = {
     title: 'تركيب مبرد مائي',
     description: 'تركيب بي سي بمبرد مائي',
     fullDescription: 'تركيب نظام تبريد مائي احترافي لضمان أداء مثالي وهدوء تام. مناسب للألعاب والاستخدامات الثقيلة.',
-    price: '150',
+    price: 150,
     image: 'مائي',
     serviceImage: '/images/services/water-cooling.jpg',
     rating: 5,
@@ -113,7 +113,7 @@ const enhancedServicesData: Record<string, ServiceDetail> = {
     title: 'تركيب مبرد هوائي',
     description: 'تركيب بي سي بمبرد هوائي',
     fullDescription: 'تركيب نظام تبريد هوائي عالي الجودة لضمان تبريد فعال وهادئ للمعالج والقطع الأخرى.',
-    price: '100',
+    price: 100,
     image: '🌀',
     serviceImage: '/images/services/air-cooling.jpg',
     rating: 4.7,
@@ -135,7 +135,7 @@ const enhancedServicesData: Record<string, ServiceDetail> = {
     title: 'تركيب مخصص',
     description: 'تركيب قطع حسب الطلب مع ضبط الأداء',
     fullDescription: 'تجميع مخصص للكمبيوتر حسب مواصفاتك المحددة مع ضبط الأداء وتحسين الاستقرار.',
-    price: '150-200',
+    price: 150,
     image: '🔧',
     serviceImage: '/images/services/custom-build.jpg',
     rating: 5,
@@ -167,7 +167,7 @@ const enhancedServicesData: Record<string, ServiceDetail> = {
     title: 'كشف وصيانة PC',
     description: 'فحص شامل وتشخيص دقيق لجميع المكونات',
     fullDescription: 'فحص شامل وتشخيص دقيق لجميع مكونات الكمبيوتر لتحديد المشاكل وإصلاحها بأعلى جودة.',
-    price: '50',
+    price: 50,
     image: '⚠️',
     serviceImage: '/images/services/diagnosis.jpg',
     popular: true,
@@ -191,7 +191,7 @@ const enhancedServicesData: Record<string, ServiceDetail> = {
     title: 'فورمات النظام',
     description: 'تهيئة وإعادة تثبيت الويندوز مع التعريفات',
     fullDescription: 'فورمات كامل للنظام مع إعادة تثبيت الويندوز والتعريفات والبرامج الأساسية.',
-    price: '30',
+    price: 30,
     image: '🔄️',
     serviceImage: '/images/services/format.png',
     rating: 4.6,
@@ -213,7 +213,7 @@ const enhancedServicesData: Record<string, ServiceDetail> = {
     title: 'تعديل درايفر الكرت GPU',
     description: 'حذف وتحديث تعريفات كرت الشاشة',
     fullDescription: 'حذف التعريفات القديمة وتثبيت أحدث تعريفات كرت الشاشة لضمان أفضل أداء.',
-    price: '20',
+    price: 20,
     image: '🛠️',
     serviceImage: '/images/services/gpu-drivers.jpg',
     rating: 4.8,
@@ -235,7 +235,7 @@ const enhancedServicesData: Record<string, ServiceDetail> = {
     title: 'تغيير المعجون الحراري',
     description: 'تغيير المعجون الحراري للمعالج',
     fullDescription: 'تغيير المعجون الحراري للمعالج لتحسين التبريد وخفض درجات الحرارة.',
-    price: '25',
+    price: 25,
     image: '🧊',
     serviceImage: '/images/services/thermal-paste.jpg',
     rating: 4.7,
@@ -257,7 +257,7 @@ const enhancedServicesData: Record<string, ServiceDetail> = {
     title: 'تحديث البايوس',
     description: 'تحديث البايوس لأحدث إصدار بأمان',
     fullDescription: 'تحديث البايوس لأحدث إصدار بأمان لضمان الاستقرار والأداء الأمثل.',
-    price: '30',
+    price: 30,
     image: '⚙️',
     serviceImage: '/images/services/bios-update.jpg',
     rating: 4.8,
@@ -278,7 +278,7 @@ const enhancedServicesData: Record<string, ServiceDetail> = {
     title: 'تويك للبايوس',
     description: 'تحسين أداء وفتح سرعة الرامات',
     fullDescription: 'تحسين أداء الرامات عبر ضبط إعدادات البايوس لرفع السرعة والاستقرار.',
-    price: '50',
+    price: 50,
     image: '📈',
     serviceImage: '/images/services/bios-tweak.jpg',
     rating: 4.8,
@@ -299,7 +299,7 @@ const enhancedServicesData: Record<string, ServiceDetail> = {
     title: 'تويك الويندوز',
     description: 'تسريع وتحسين الويندوز',
     fullDescription: 'تحسين شامل لأداء الويندوز عبر إزالة البرامج غير الضرورية وتحسين الإعدادات.',
-    price: '100',
+    price: 100,
     image: '⚙️',
     serviceImage: '/images/services/tweak.jpg?v=2',
     rating: 4.9,
@@ -316,8 +316,8 @@ const enhancedServicesData: Record<string, ServiceDetail> = {
       '/images/services/tweak.jpg?v=2'
     ],
     options: [
-      { id: 'cmfqppnmm0001uajwp8623wcj', title: 'بدون فورمات', price: '100', description: 'تحسين الويندوز الحالي' },
-      { id: 'cmfqppoa90003uajw80tu9k4h', title: 'مع فورمات', price: '130', description: 'تحسين + فورمات كامل للنظام' }
+      { id: 'cmfqppnmm0001uajwp8623wcj', title: 'بدون فورمات', price: 100, description: 'تحسين الويندوز الحالي' },
+      { id: 'cmfqppoa90003uajw80tu9k4h', title: 'مع فورمات', price: 130, description: 'تحسين + فورمات كامل للنظام' }
     ]
   },
   'gaming-windows': {
@@ -325,7 +325,7 @@ const enhancedServicesData: Record<string, ServiceDetail> = {
     title: 'ويندوز الألعاب',
     description: 'ويندوز محسن خصيصاً للألعاب',
     fullDescription: 'ويندوز محسن خصيصاً للألعاب مع إزالة جميع البرامج غير الضرورية وتحسين الأداء.',
-    price: '150',
+    price: 150,
     image: '⚙️',
     serviceImage: '/images/services/custom-windows1.jpg?v=2',
     rating: 4.7,
@@ -348,7 +348,7 @@ const enhancedServicesData: Record<string, ServiceDetail> = {
     title: 'كسر سرعة القير',
     description: 'رفع أداء استجابة القير',
     fullDescription: 'رفع أداء سرعة استجابة القير لتحسين الأداء في الألعاب.',
-    price: '30',
+    price: 30,
     image: '🎮',
     serviceImage: '/images/services/controller-oc.jpg',
     rating: 4.6,
@@ -369,7 +369,7 @@ const enhancedServicesData: Record<string, ServiceDetail> = {
     title: 'تويك الانترنت',
     description: 'تحسين أداء الانترنت',
     fullDescription: 'تحسين سرعة واستقرار الاتصال بالانترنت عبر ضبط إعدادات الشبكة.',
-    price: '50',
+    price: 50,
     image: '🌐',
     serviceImage: '/images/services/Network.jpg?v=2',
     rating: 4.6,
@@ -451,13 +451,13 @@ export default function ServiceDetailPage({ params }: { params: Promise<{ servic
   const calculateTotalPrice = () => {
     if (!service) return 0;
     
-    let basePrice = parseFloat(service.price.split('-')[0]) || 0;
+    let basePrice = service.price || 0;
     
     // Add selected option price
     if (service.options && selectedOptions.serviceOption) {
       const selectedOption = service.options.find(opt => opt.id === selectedOptions.serviceOption);
       if (selectedOption) {
-        basePrice = parseFloat(selectedOption.price);
+        basePrice = selectedOption.price;
       }
     }
     
