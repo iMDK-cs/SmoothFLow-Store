@@ -1,4 +1,7 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 
 /* ===== CSS VARIABLES ===== */
 :root {
@@ -32,7 +35,6 @@
 
 /* ===== BASE STYLES ===== */
 body {
-  background: linear-gradient(135deg, #1e40af 0%, #3b82f6 25%, #60a5fa 50%, #0ea5e9 75%, #0891b2 100%);
   color: var(--foreground);
   font-family: 'Cairo', 'Tajawal', 'Segoe UI', Arial, Helvetica, sans-serif;
   position: relative;
@@ -120,65 +122,7 @@ body {
   margin-left: calc(2rem * calc(1 - var(--tw-space-x-reverse)));
 }
 
-/* ===== ANIMATED TECH BACKGROUND ===== */
-body::after {
-  content: '';
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-image: 
-    linear-gradient(rgba(0, 191, 255, 0.15) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 191, 255, 0.15) 1px, transparent 1px);
-  background-size: 80px 80px;
-  animation: gridMove 30s linear infinite;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0.3;
-}
-
-@keyframes gridMove {
-  0% { transform: translate(0, 0); }
-  100% { transform: translate(80px, 80px); }
-}
-
-/* Particles */
-body::before {
-  content: '';
-  position: fixed;
-  width: 100%;
-  height: 100%;
-  background-image: 
-    radial-gradient(2px 2px at 20% 30%, rgba(0, 191, 255, 0.6), transparent),
-    radial-gradient(2px 2px at 60% 70%, rgba(135, 206, 235, 0.6), transparent),
-    radial-gradient(3px 3px at 50% 50%, rgba(135, 206, 250, 0.6), transparent),
-    radial-gradient(2px 2px at 80% 10%, rgba(0, 191, 255, 0.6), transparent),
-    radial-gradient(2px 2px at 90% 60%, rgba(135, 206, 235, 0.6), transparent),
-    radial-gradient(2px 2px at 33% 50%, rgba(0, 191, 255, 0.6), transparent),
-    radial-gradient(2px 2px at 79% 53%, rgba(135, 206, 250, 0.6), transparent);
-  background-size: 200% 200%;
-  animation: particleFloat 20s ease-in-out infinite;
-  z-index: 0;
-  pointer-events: none;
-}
-
-@keyframes particleFloat {
-  0%, 100% { 
-    background-position: 0% 0%, 100% 100%, 50% 50%, 80% 10%, 90% 60%, 33% 50%, 79% 53%;
-    opacity: 0.3;
-  }
-  50% { 
-    background-position: 100% 100%, 0% 0%, 30% 70%, 10% 80%, 60% 90%, 53% 33%, 27% 79%;
-    opacity: 0.6;
-  }
-}
-
-/* Ensure content is above background */
-body > * {
-  position: relative;
-  z-index: 1;
-}
+/* Removed heavy global animated backgrounds */
 
 /* ===== DARK THEME DATETIME PICKER ===== */
 input[type="datetime-local"] {
@@ -331,7 +275,6 @@ input[type="datetime-local"] {
 @media (max-width: 640px) {
   .container { padding-left: 1rem; padding-right: 1rem; }
   .hero-section { min-height: 100vh; padding: 2rem 0; }
-  body::after { background-size: 50px 50px; }
 }
 
 @media (min-width: 640px) and (max-width: 1024px) {
