@@ -85,7 +85,7 @@ AnimatedBackground.displayName = 'AnimatedBackground';
 const storeConfig = {
   storeName: "SmoothFlow",
   tagline: "PC Services",
-  logo: "/images/logo/store logo.png",
+  logo: "/images/logo/store%20logo.png",
   contact: {
     email: "m7md.dk7@gmail.com",
     location: "الرس، المملكة العربية السعودية",

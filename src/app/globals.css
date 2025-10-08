@@ -2,7 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-
 /* ===== CSS VARIABLES ===== */
 :root {
   /* Core Colors */
@@ -37,7 +36,6 @@
 body {
   color: var(--foreground);
   font-family: 'Cairo', 'Tajawal', 'Segoe UI', Arial, Helvetica, sans-serif;
-  position: relative;
   overflow-x: hidden;
 }
 
@@ -122,7 +120,7 @@ body {
   margin-left: calc(2rem * calc(1 - var(--tw-space-x-reverse)));
 }
 
-/* Removed heavy global animated backgrounds */
+/* Background effects moved to page-level components for performance */
 
 /* ===== DARK THEME DATETIME PICKER ===== */
 input[type="datetime-local"] {
@@ -275,6 +273,7 @@ input[type="datetime-local"] {
 @media (max-width: 640px) {
   .container { padding-left: 1rem; padding-right: 1rem; }
   .hero-section { min-height: 100vh; padding: 2rem 0; }
+  body::after { background-size: 50px 50px; }
 }
 
 @media (min-width: 640px) and (max-width: 1024px) {
