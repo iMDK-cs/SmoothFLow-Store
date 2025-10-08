@@ -12,6 +12,7 @@ const ConditionalFooter = () => {
     '/checkout',
     '/auth/signin',
     '/auth/signup',
+    '/orders/', // exclude order details pages
   ];
   
   // Check if current path should exclude footer
