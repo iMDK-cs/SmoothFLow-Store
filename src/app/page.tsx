@@ -85,7 +85,7 @@ AnimatedBackground.displayName = 'AnimatedBackground';
 const storeConfig = {
   storeName: "SmoothFlow",
   tagline: "PC Services",
-  logo: "/images/logo/store%20logo.png",
+  logo: "/images/logo/store logo.png",
   contact: {
     email: "m7md.dk7@gmail.com",
     location: "الرس، المملكة العربية السعودية",
@@ -130,7 +130,7 @@ const servicesData = {
         id: 'ready-builds',
         title: 'تجميعات PC جاهزة',
         description: 'تجميعات متنوعة للألعاب والعمل مع ضمان شامل',
-        price: '0',
+        price: 0,
         image: '🖥️',
         serviceImage: imageConfig.services['ready-builds'],
         popular: true,
@@ -145,7 +145,7 @@ const servicesData = {
         id: 'water-cooling',
         title: 'تركيب مبرد مائي',
         description: 'تركيب بي سي بمبرد مائي',
-        price: '150',
+        price: 150,
         image: '💧',
         serviceImage: imageConfig.services['water-cooling'],
         rating: 5,
@@ -156,7 +156,7 @@ const servicesData = {
         id: 'air-cooling',
         title: 'تركيب مبرد هوائي',
         description: 'تركيب بي سي بمبرد هوائي',
-        price: '100',
+        price: 100,
         image: '🌀',
         serviceImage: imageConfig.services['air-cooling'],
         rating: 4.7,
@@ -167,7 +167,7 @@ const servicesData = {
         id: 'custom-build',
         title: 'تركيب مخصص',
         description: 'تركيب قطع حسب الطلب مع ضبط الأداء',
-        price: '150-200',
+        price: 175,
         image: '🔧',
         serviceImage: imageConfig.services['custom-build'],
         rating: 5,
@@ -186,7 +186,7 @@ const servicesData = {
         id: 'Pc-check',
         title: 'كشف وصيانة PC',
         description: 'فحص شامل وتشخيص دقيق لجميع المكونات',
-        price: '50',
+        price: 50,
         image: '⚠️',
         serviceImage: imageConfig.services['Pc-check'],
         popular: true,
@@ -198,7 +198,7 @@ const servicesData = {
         id: 'windows-format',
         title: 'فورمات النظام',
         description: 'تهيئة وإعادة تثبيت الويندوز مع التعريفات',
-        price: '30',
+        price: 30,
         image: '🔄',
         serviceImage: imageConfig.services['windows-format'],
         rating: 4.6,
@@ -209,7 +209,7 @@ const servicesData = {
         id: 'gpu-drivers',
         title: 'تعديل درايفر الكرت GPU',
         description: 'حذف وتحديث تعريفات كرت الشاشة',
-        price: '20',
+        price: 20,
         image: '🛠️',
         serviceImage: imageConfig.services['gpu-drivers'],
         rating: 4.8,
@@ -220,7 +220,7 @@ const servicesData = {
         id: 'thermal-paste',
         title: 'تغيير المعجون',
         description: 'استبدال المعجون الحراري لتحسين التبريد',
-        price: '50',
+        price: 50,
         image: '🌡️',
         serviceImage: imageConfig.services['thermal-paste'],
         rating: 5,
@@ -231,7 +231,7 @@ const servicesData = {
         id: 'bios-update',
         title: 'تحديث البايوس',
         description: 'تحديث البايوس',
-        price: '30',
+        price: 30,
         image: '⚙️',
         serviceImage: imageConfig.services['bios-update'],
         rating: 4.9,
@@ -250,7 +250,7 @@ const servicesData = {
         id: 'bios-tweak',
         title: 'تويك للبايوس',
         description: 'تحسين أداء وفتح سرعة الرامات',
-        price: '50',
+        price: 50,
         image: '📈',
         serviceImage: imageConfig.services['bios-tweak'],
         rating: 4.8,
@@ -261,7 +261,7 @@ const servicesData = {
         id: 'windows-tweaking',
         title: 'تويك الويندوز',
         description: 'تسريع وتحسين الويندوز',
-        price: '100',
+        price: 100,
         optional: true,
         image: '🪟',
         serviceImage: imageConfig.services['windows-tweaking'],
@@ -270,15 +270,15 @@ const servicesData = {
         color: 'from-purple-500 to-purple-600',
         active: true,
         options: [
-          { id: 'cmfqppnmm0001uajwp8623wcj', title: 'بدون فورمات', price: '100', description: 'تحسين الويندوز الحالي' },
-          { id: 'cmfqppoa90003uajw80tu9k4h', title: 'مع فورمات', price: '130', description: 'تحسين + فورمات كامل للنظام' }
+          { id: 'cmfqppnmm0001uajwp8623wcj', title: 'بدون فورمات', price: 100, description: 'تحسين الويندوز الحالي' },
+          { id: 'cmfqppoa90003uajw80tu9k4h', title: 'مع فورمات', price: 130, description: 'تحسين + فورمات كامل للنظام' }
         ]
       },
       {
         id: 'gaming-windows',
         title: 'تثبيت ويندوز مخصص للالعاب',
         description: 'ويندوز محسن خصيصاً للألعاب',
-        price: '100',
+        price: 100,
         image: '⚙️',
         serviceImage: imageConfig.services['gaming-windows'],
         rating: 4.7,
@@ -289,7 +289,7 @@ const servicesData = {
         id: 'internet-tweak',
         title: 'تويك الانترنت',
         description: 'تحسين أداء الانترنت',
-        price: '50',
+        price: 50,
         image: '🌐',
         serviceImage: imageConfig.services['internet-tweak'],
         rating: 4.6,
@@ -300,7 +300,7 @@ const servicesData = {
         id: 'controller-oc',
         title: 'كسر سرعة القير',
         description: 'رفع أداء استجابة القير',
-        price: '30',
+        price: 30,
         image: '🎮',
         serviceImage: imageConfig.services['controller-oc'],
         rating: 4.6,
@@ -481,8 +481,8 @@ interface Service {
   id: string;
   title: string;
   description: string;
-  price: string;
-  originalPrice?: string;
+  price: number;
+  originalPrice?: number;
   image: string;
   serviceImage?: string;
   popular?: boolean;
@@ -498,7 +498,7 @@ interface Service {
   options?: Array<{
     id: string;
     title: string;
-    price: string;
+    price: number;
     description: string;
   }>;
 }
@@ -757,15 +757,15 @@ const ServiceCard = memo(({
                     filter: 'contrast(1.05) brightness(0.9)'
                   }}>
                     {selectedOption && service.options ? 
-                      service.options.find(opt => opt.id === selectedOption)?.price : 
-                      service.price
+                      service.options.find(opt => opt.id === selectedOption)?.price?.toFixed(0) : 
+                      service.price.toFixed(0)
                     }
                   </span>
                   <span className="text-gray-300 text-xs mr-1 font-medium">ريال</span>
                 </div>
                 {service.originalPrice && (
                   <span className="text-gray-500 text-xs line-through">
-                    {service.originalPrice} ريال
+                    {service.originalPrice.toFixed(0)} ريال
                   </span>
                 )}
               </div>
@@ -1151,7 +1151,7 @@ export default function MDKStore() {
                     available: apiService.available,
                     availabilityStatus: apiService.availabilityStatus,
                     active: apiService.active,
-                    price: apiService.basePrice?.toString() || staticService.price
+                    price: apiService.basePrice || staticService.price
                   } : staticService;
                 })
               };

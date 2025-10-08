@@ -149,7 +149,7 @@ export default function RootLayout({
               },
               "openingHours": "Mo-Su 09:00-22:00",
               "priceRange": "$$",
-              "image": "/images/logo/store%20logo.png"
+              "image": "/images/logo/store-logo.png"
             })
           }}
         />

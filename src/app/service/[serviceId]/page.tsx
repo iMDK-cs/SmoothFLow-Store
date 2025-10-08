@@ -628,7 +628,7 @@ export default function ServiceDetailPage({ params }: { params: Promise<{ servic
                       <div className="flex-1">
                         <div className="flex justify-between items-center">
                           <span className="text-white font-medium">{option.title}</span>
-                          <span className="text-blue-400 font-semibold">{option.price} ريال</span>
+                          <span className="text-blue-400 font-semibold">{option.price.toFixed(0)} ريال</span>
                         </div>
                         <p className="text-gray-400 text-sm">{option.description}</p>
                       </div>
@@ -654,7 +654,7 @@ export default function ServiceDetailPage({ params }: { params: Promise<{ servic
                       <div className="flex-1">
                         <div className="flex justify-between items-center">
                           <span className="text-white font-medium">{addOn.name}</span>
-                          <span className="text-blue-400 font-semibold">+{addOn.price} ريال</span>
+                          <span className="text-blue-400 font-semibold">+{addOn.price.toFixed(0)} ريال</span>
                         </div>
                         <p className="text-gray-400 text-sm">{addOn.description}</p>
                       </div>
@@ -687,7 +687,7 @@ export default function ServiceDetailPage({ params }: { params: Promise<{ servic
 
               <div className="flex items-center justify-between mb-6">
                 <span className="text-2xl font-bold text-white">المجموع</span>
-                <span className="text-3xl font-bold text-blue-400">{calculateTotalPrice()} ريال</span>
+                <span className="text-3xl font-bold text-blue-400">{calculateTotalPrice().toFixed(0)} ريال</span>
               </div>
 
               <button

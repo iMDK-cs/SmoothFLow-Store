@@ -38,9 +38,9 @@ export default function ServiceCard({
     if (service.options && service.options.length > 0) {
       const minPrice = Math.min(...service.options.map(opt => opt.price))
       const maxPrice = Math.max(...service.options.map(opt => opt.price))
-      return minPrice === maxPrice ? `${minPrice} ريال` : `من ${minPrice} ريال`
+      return minPrice === maxPrice ? `${minPrice.toFixed(0)} ريال` : `من ${minPrice.toFixed(0)} ريال`
     }
-    return `${service.basePrice} ريال`
+    return `${service.basePrice.toFixed(0)} ريال`
   }
 
   return (
