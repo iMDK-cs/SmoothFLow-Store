@@ -6,6 +6,7 @@ import { Toaster } from 'react-hot-toast';
 import { Cairo, Inter } from 'next/font/google';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import ConditionalFooter from '@/components/ConditionalFooter';
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://smoothflow.sa";
 
 const cairo = Cairo({ 
   subsets: ['latin', 'arabic'],
@@ -20,6 +21,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "SmoothFlow - حلول تقنية",
   description: "خدمات كمبيوتر احترافية في الرس - تركيب، صيانة، وإصلاح جميع أنواع أجهزة الكمبيوتر مع ضمان شامل وخدمة عملاء متميزة",
   keywords: "خدمات كمبيوتر, تركيب بي سي, صيانة بي سي, إصلاح بي سي, الرس, السعودية, SmoothFlow",
@@ -39,11 +41,11 @@ export const metadata: Metadata = {
   openGraph: {
     title: "SmoothFlow - حلول تقنية",
     description: "خدمات كمبيوتر احترافية في الرس ",
-    url: "https://smoothflow-store-web.vercel.app",
+    url: SITE_URL,
     siteName: "SmoothFlow",
     images: [
       {
-        url: "/images/og-image.jpg",
+        url: `${SITE_URL}/images/og-image.jpg`,
         width: 1200,
         height: 630,
         alt: "SmoothFlow - خدمات كمبيوتر احترافية",
@@ -58,7 +60,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "SmoothFlow - حلول تقنية",
     description: "خدمات كمبيوتر احترافية في الرس",
-    images: ["/images/twitter-image.jpg"],
+    images: [`${SITE_URL}/images/twitter-image.jpg`],
     creator: "@MDK7_",
   },
   
@@ -75,13 +77,7 @@ export const metadata: Metadata = {
     },
   },
   
-  // Verification
-  verification: {
-    google: "your-google-verification-code",
-    // other: {
-    //   "msvalidate.01": "your-bing-verification-code",
-    // },
-  },
+  // TODO: add google site verification via env when available
   
   // App metadata
   applicationName: "SmoothFlow",
@@ -90,9 +86,12 @@ export const metadata: Metadata = {
   // Geo location
   other: {
     "geo.region": "SA-11",
-    "geo.placename": "الرس",
+    "geo.placename": "OU,O?O3",
     "geo.position": "25.8697;43.4951",
     "ICBM": "25.8697, 43.4951",
+  },
+  alternates: {
+    canonical: SITE_URL,
   },
 };
 
@@ -123,13 +122,7 @@ export default function RootLayout({
         {/* Manifest for PWA */}
         <link rel="manifest" href="/manifest.json" />
         
-        {/* DNS prefetch for performance */}
-        <link rel="dns-prefetch" href="//fonts.googleapis.com" />
-        <link rel="dns-prefetch" href="//fonts.gstatic.com" />
         
-        {/* Preconnect hints for critical resources */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         
         {/* Structured data */}
         <script
